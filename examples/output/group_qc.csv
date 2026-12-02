@@ -1,0 +1,13 @@
+sample,group,n_cells,retained
+sample_0,A,50,True
+sample_0,B,50,True
+sample_1,A,50,True
+sample_1,B,50,True
+sample_2,A,50,True
+sample_2,B,50,True
+sample_3,A,50,True
+sample_3,B,50,True
+sample_4,A,50,True
+sample_4,B,50,True
+sample_5,A,50,True
+sample_5,B,50,True
