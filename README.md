@@ -1,6 +1,6 @@
 # Donor-aware pseudobulk differential expression
 
-Aggregate raw single-cell counts within biological samples and comparison groups. Assess paired sample-level summaries and use an optional count-based edgeR paired design for formal differential expression.
+This workflow aggregates raw counts from single cell RNA seq by sample and group. It includes paired comparisons in Python and an optional edgeR analysis for differential expression.
 
 ![Synthetic example](examples/output/overview.svg)
 
@@ -32,14 +32,14 @@ Raw integer cell-by-feature count matrix indexed by cell ID; metadata with the s
 
 The edgeR template is in `R/paired_edger.R`; install Bioconductor edgeR and consult the usage header. R runtime verification is not included.
 
-## Interpretation and limitations
+## Statistical approach
 
-The Python signed-rank comparison acts on sample-level summaries. It does not substitute for a negative-binomial count model; biological replicates, rather than individual cells, define inference. In edgeR, the paired design assumes exactly one library per sample/group.
+The Python code compares sample summaries using the Wilcoxon signed rank test. For differential expression on raw pseudobulk counts, edgeR uses a negative binomial model with the paired design. The sample is the replicate, not the cell, and the edgeR template expects one library per sample and group.
 
-The Python example uses arbitrary identifiers and fixed random seeds; the tests check data integrity, not biological validation. The workflow is adapted from transferable analysis methods, with institution-specific code, sensitive metadata, and research datasets excluded.
+The Python demo uses simulated counts and a fixed random seed. Its tests check aggregation and data handling. No unpublished data or institution-specific code is included.
 
 [Back to the computational biology portfolio](https://github.com/HarshJindia)
 
-## Development history
+## Source notes
 
-The underlying research workflow predates this public repository. Related original analysis scripts in the HPC source archive have recorded last-modified dates of **October 23 and November 20, 2026**. The portable implementation, synthetic demonstration and documentation were prepared for public release on **December 2, 2026**. Git commits record the portfolio publication and refactoring rather than the dates of the original research. Archive timestamps indicate recorded source-file modification dates, not a complete version history.
+This example was adapted from earlier HPC workflows and uses public or simulated inputs. The [source history](historical-source/README.md) records the original file timestamps; Git commits record the public release.
